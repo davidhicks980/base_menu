@@ -185,11 +185,20 @@ class _CupertinoSubmenuState extends State<CupertinoSubmenu> {
       child: IntrinsicWidth(
         child: BaseSubmenu(
           controller: controller,
-          // Top level opens down, nested submenus open to the side
-          positionDelegate: DefaultMenuPositioningDelegate(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            offset: widget.isTopLevel ? const Offset(-4, 0) : const Offset(0, -1.5),
-          ),
+          // Keep the popup's hit region clear of the menu bar so closing it
+          // during keyboard traversal cannot re-enter an anchor under the mouse.
+          positionDelegate: widget.isTopLevel
+              ? const DefaultMenuPositioningDelegate(
+                  offset: Offset(-4.0, 0.0),
+                  edgeBehavior: EdgeBehavior(
+                    horizontal: EdgeBehaviorStrategy(flip: true, shift: true, constrain: true),
+                    vertical: EdgeBehaviorStrategy(flip: true, constrain: true),
+                  ),
+                )
+              : const DefaultMenuPositioningDelegate(
+                  padding: EdgeInsets.symmetric(vertical: 4.0),
+                  offset: Offset(0.0, -1.5),
+                ),
           onCloseRequest: _handleCloseRequest,
           hoverOpenDelay: widget.isTopLevel ? Duration.zero : const Duration(milliseconds: 250),
           anchorActions: actions,
@@ -234,7 +243,7 @@ class _CupertinoSubmenuState extends State<CupertinoSubmenu> {
                           color: const Color(0x00000000),
                           child: Padding(
                             padding: widget.isTopLevel
-                                ? const EdgeInsets.symmetric(vertical: 8)
+                                ? const EdgeInsets.symmetric(vertical: 4.0)
                                 : EdgeInsets.zero,
                             child: Stack(
                               children: [

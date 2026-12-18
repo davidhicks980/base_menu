@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../cupertino_menu_bar/cupertino_menu_bar_app.dart';
 import '../cupertino_menu_bar/src/theme.dart';

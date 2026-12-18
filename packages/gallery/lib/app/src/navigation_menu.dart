@@ -1,7 +1,7 @@
 import 'package:base_menu/base_menu.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
 
 class _NavigationScope<T> extends InheritedWidget {
   const _NavigationScope({super.key, required super.child, required this.data, this.currentKey});

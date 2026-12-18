@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide MenuBar;
+import 'package:flutter/widgets.dart';
 
 import '../app/app.dart';
 import '../shared/separator.dart';

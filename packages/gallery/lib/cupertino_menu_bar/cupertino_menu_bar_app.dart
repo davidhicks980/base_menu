@@ -1,6 +1,6 @@
 import 'package:base_menu/base_menu.dart';
 import 'package:flutter/cupertino.dart' show CupertinoIcons;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../shared/browser_context_menu_blocker.dart';
 import 'src/context_menu.dart';

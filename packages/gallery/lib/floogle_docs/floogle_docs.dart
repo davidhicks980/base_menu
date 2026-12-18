@@ -2,8 +2,8 @@
 
 import 'package:base_menu/base_menu.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/widgets.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../shared/base_menu_app.dart';

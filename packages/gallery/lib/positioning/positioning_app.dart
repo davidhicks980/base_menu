@@ -1,5 +1,5 @@
 import 'package:base_menu/base_menu.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../shared/alignment_template.dart';
 import 'src/positioning.dart';
